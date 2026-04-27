@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이상혁 | 마케터 & 영화 감독</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-teal: #7dd3c8;
+      --color-dark-bg: #0d1f2d;
+      --color-slate: #1a2e3a;
+      --color-text-muted: #a0b4bf;
+    }
+
+    * {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0d1f2d 0%, #1a2e3a 100%);
+      color: #ffffff;
+    }
+
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, var(--color-teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .smooth-scroll {
+      scroll-behavior: smooth;
+    }
+
+    .fade-in {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-padding {
+      padding: 6rem 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 4rem 1.5rem;
+      }
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      background: rgba(125, 211, 200, 0.08);
+      border-color: rgba(125, 211, 200, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7dd3c8 0%, #5cb3a8 100%);
+      color: #0d1f2d;
+      font-weight: 700;
+      padding: 0.875rem 2rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(125, 211, 200, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-teal);
+      border: 1px solid var(--color-teal);
+      padding: 0.875rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(125, 211, 200, 0.1);
+    }
+  </style>
+</head>
+<body class="smooth-scroll">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="text-2xl font-black text-white">이상혁</div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="text-gray-300 hover:text-white transition text-sm font-medium">소개</a>
+        <a href="#skills" class="text-gray-300 hover:text-white transition text-sm font-medium">기술</a>
+        <a href="#projects" class="text-gray-300 hover:text-white transition text-sm font-medium">프로젝트</a>
+        <a href="#contact" class="text-gray-300 hover:text-white transition text-sm font-medium">연락처</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-black/30 backdrop-blur px-6 py-4">
+      <div class="flex flex-col gap-4">
+        <a href="#about" class="text-gray-300 hover:text-white transition text-sm font-medium">소개</a>
+        <a href="#skills" class="text-gray-300 hover:text-white transition text-sm font-medium">기술</a>
+        <a href="#projects" class="text-gray-300 hover:text-white transition text-sm font-medium">프로젝트</a>
+        <a href="#contact" class="text-gray-300 hover:text-white transition text-sm font-medium">연락처</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="min-h-screen flex items-center justify-center pt-20 section-padding relative overflow-hidden">
+    <div class="absolute inset-0 opacity-30">
+      <div class="absolute top-20 left-10 w-72 h-72 bg-teal-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+      <div class="absolute top-40 right-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl w-full">
+      <div class="mb-8">
+        <p class="text-teal-400 text-lg font-semibold mb-4 fade-in">마케팅 × 영화 제작</p>
+        <h1 class="hero-title text-white mb-6 fade-in" style="animation-delay: 0.1s;">
+          이상혁
+        </h1>
+        <p class="text-xl text-gray-300 max-w-2xl mb-8 leading-relaxed fade-in" style="animation-delay: 0.2s;">
+          영화 만드는 전직 마케터로서, 3개의 영화제에서 수상한 <span class="text-teal-400">마운틴 크롤러</span>의 감독이다.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 fade-in" style="animation-delay: 0.3s;">
+        <a href="#projects" class="btn-primary text-center">프로젝트 보기</a>
+        <a href="#contact" class="btn-secondary text-center">연락하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section-padding max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-4xl md:text-5xl font-black text-white mb-6">소개</h2>
+        <div class="space-y-4 text-gray-300 leading-relaxed">
+          <p>
+            영화를 만드는 전직 마케터입니다. 마케팅의 깊은 지식과 경험을 바탕으로 영화라는 새로운 매체에서 스토리텔링의 힘을 발견했습니다.
+          </p>
+          <p>
+            <span class="text-teal-400 font-semibold">마운틴 크롤러</span>를 통해 3개의 국제 영화제에서 수상하는 성과를 이뤘으며, 현재는 마케팅 전략과 창작 감각을 결합한 영화 프로젝트들을 진행 중입니다.
+          </p>
+          <p>
+            영화 창작자들에게 더 많은 기회를 만들어 나가는 커뮤니티 구축이 저의 궁극적인 목표입니다. 기술과 창의성이 만나는 교점에서 새로운 가능성을 탐색하고 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="glassmorphism p-8 rounded-2xl card-hover">
+        <div class="space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="text-3xl">🎬</div>
+            <div>
+              <h3 class="text-lg font-bold text-white mb-1">영화 감독</h3>
+              <p class="text-gray-400 text-sm">3개 영화제 수상 경력</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="text-3xl">📊</div>
+            <div>
+              <h3 class="text-lg font-bold text-white mb-1">마케팅 전문가</h3>
+              <p class="text-gray-400 text-sm">전략 수립 및 실행</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="text-3xl">🎯</div>
+            <div>
+              <h3 class="text-lg font-bold text-white mb-1">커뮤니티 빌더</h3>
+              <p class="text-gray-400 text-sm">창작자 지원 플랫폼</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section-padding max-w-6xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-black text-white mb-12">기술 & 경험</h2>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glassmorphism p-6 rounded-xl card-hover group">
+        <div class="text-4xl mb-4 group-hover:scale-110 transition">📱</div>
+        <h3 class="text-lg font-bold text-white mb-2">마케팅</h3>
+        <p class="text-gray-400 text-sm">전략, 브랜딩, 성장 해킹</p>
+      </div>
+
+      <div class="glassmorphism p-6 rounded-xl card-hover group">
+        <div class="text-4xl mb-4 group-hover:scale-110 transition">✍️</div>
+        <h3 class="text-lg font-bold text-white mb-2">크리에이티브 라이팅</h3>
+        <p class="text-gray-400 text-sm">스토리텔링, 시나리오, 콘텐츠</p>
+      </div>
+
+      <div class="glassmorphism p-6 rounded-xl card-hover group">
+        <div class="text-4xl mb-4 group-hover:scale-110 transition">🎬</div>
+        <h3 class="text-lg font-bold text-white mb-2">영화 제작 & 감독</h3>
+        <p class="text-gray-400 text-sm">연출, 제작, 후반작업 총괄</p>
+      </div>
+
+      <div class="glassmorphism p-6 rounded-xl card-hover group">
+        <div class="text-4xl mb-4 group-hover:scale-110 transition">🎨</div>
+        <h3 class="text-lg font-bold text-white mb-2">VFX 아티스트</h3>
+        <p class="text-gray-400 text-sm">영상 효과, 3D, 컬러그레이딩</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section-padding max-w-6xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-black text-white mb-12">프로젝트</h2>
+
+    <div class="space-y-6">
+      <!-- Featured Project -->
+      <div class="glassmorphism p-8 rounded-2xl card-hover border-teal-400/50">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="inline-block px-3 py-1 bg-teal-500/20 border border-teal-400/50 rounded-full text-xs font-semibold text-teal-300 mb-3">⭐ 수상 작품</div>
+            <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">마운틴 크롤러</h3>
+            <p class="text-gray-400 text-sm md:text-base">Mountain Crawler</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">장르</p>
+            <p class="text-white font-semibold">SF</p>
+          </div>
+          <div>
+            <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">상태</p>
+            <p class="text-teal-300 font-semibold">3개 영화제 수상</p>
+          </div>
+          <div>
+            <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">연도</p>
+            <p class="text-white font-semibold">2023</p>
+          </div>
+        </div>
+
+        <p class="text-gray-300 leading-relaxed mb-6">
+          DMZ 관광지에서 거대한 4.4미터 규모의 이족 보행 로봇을 조종하는 청소년의 구조 활동을 다룬 근미래 SF 영화. 첨단 기술과 인간적 감정이 충돌하는 이야기를 통해 새로운 세대의 영웅상을 제시합니다.
+        </p>
+
+        <a href="#" class="btn-secondary inline-block">더 알아보기</a>
+      </div>
+
+      <!-- Other Projects -->
+      <div class="space-y-4">
+        <div class="glassmorphism p-6 rounded-xl card-hover">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-1">림보</h3>
+              <p class="text-gray-400 text-sm">Limbo</p>
+            </div>
+            <span class="px-2 py-1 bg-gray-700/50 text-gray-300 text-xs rounded-full">액션·어드벤처</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-3">
+            치매 증세를 보이는 할아버지를 DMZ에서 구출하려는 고등학생의 모험. UN 작전 직전의 긴장감 속에서 펼쳐지는 감정적 여정.
+          </p>
+          <p class="text-xs text-gray-500">시나리오 완료 | 투자 문의 중</p>
+        </div>
+
+        <div class="glassmorphism p-6 rounded-xl card-hover">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-1">마지막 오디션</h3>
+              <p class="text-gray-400 text-sm">Last Audition</p>
+            </div>
+            <span class="px-2 py-1 bg-gray-700/50 text-gray-300 text-xs rounded-full">드라마</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-3">
+            배우를 꿈꾸는 청년의 마지막 기회를 그린 감성 드라마. 성공과 좌절 사이에서 발견하는 삶의 가치에 대한 이야기.
+          </p>
+          <p class="text-xs text-gray-500">시나리오 완료 | 투자 문의 중</p>
+        </div>
+
+        <div class="glassmorphism p-6 rounded-xl card-hover">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-1">하이, 디그니타스</h3>
+              <p class="text-gray-400 text-sm">Hi, Dignitas</p>
+            </div>
+            <span class="px-2 py-1 bg-gray-700/50 text-gray-300 text-xs rounded-full">드라마</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-3">
+            삶의 존엄성을 지키려는 사람들의 이야기. 윤리, 사랑, 그리고 최후의 선택에 관한 깊이 있는 드라마.
+          </p>
+          <p class="text-xs text-gray-500">시나리오 완료 | 투자 문의 중</p>
+        </div>
+
+        <div class="glassmorphism p-6 rounded-xl card-hover">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-1">바니발</h3>
+              <p class="text-gray-400 text-sm">Hannibal</p>
+            </div>
+            <span class="px-2 py-1 bg-gray-700/50 text-gray-300 text-xs rounded-full">미스터리 스릴러</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-3">
+            지하 인간 복제 시설을 발견한 수사관의 추적. 어둠의 비밀이 밝혀질수록 더 큰 진실이 드러나는 긴장감 넘치는 스릴러.
+          </p>
+          <p class="text-xs text-gray-500">시나리오 완료 | 투자 문의 중</p>
+        </div>
+
+        <div class="glassmorphism p-6 rounded-xl card-hover">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-1">신변보호</h3>
+              <p class="text-gray-400 text-sm">Personal Protection</p>
+            </div>
+            <span class="px-2 py-1 bg-gray-700/50 text-gray-300 text-xs rounded-full">드라마</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-3">
+            보호 대상자와 보호자 사이의 신뢰와 배신. 예기치 않은 감정의 충돌이 만드는 인간 드라마.
+          </p>
+          <p class="text-xs text-gray-500">시나리오 완료 | 투자 문의 중</p>
+        </div>
+
+        <div class="glassmorphism p-6 rounded-xl card-hover">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-1">만델라 효과</h3>
+              <p class="text-gray-400 text-sm">Mandela Effect</p>
+            </div>
+            <span class="px-2 py-1 bg-gray-700/50 text-gray-300 text-xs rounded-full">SF</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-3">
+            시간 조작 요원이 삭제된 아들의 존재를 되찾으려 하는 근미래 SF. 현실과 기억의 경계가 무너질 때 남겨지는 것들.
+          </p>
+          <p class="text-xs text-gray-500">시나리오 완료 | 투자 문의 중</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section-padding max-w-6xl mx-auto">
+    <div class="glassmorphism p-12 rounded-2xl text-center">
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-4">함께하고 싶으신가요?</h2>
+      <p class="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
+        새로운 프로젝트, 협업, 또는 궁금한 사항이 있으시면 언제든 연락주세요.
+      </p>
+
+      <a href="mailto:sannlee@gmail.com" class="btn-primary inline-block text-lg">
+        sannlee@gmail.com로 연락하기
+      </a>
+
+      <p class="text-gray-400 text-sm mt-8">
+        또는 다음 채널을 통해 연락주세요.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="section-padding border-t border-white/10">
+    <div class="max-w-6xl mx-auto text-center">
+      <p class="text-gray-400 text-sm">
+        © 2024 이상혁. 모든 권리 보유.
+      </p>
+      <p class="text-gray-500 text-xs mt-2">
+        Designed & Built with modern web technologies
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('fade-in');
+          entry.target.offsetHeight; // Trigger reflow
+          entry.target.classList.add('fade-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Observe all sections
+    document.querySelectorAll('section').forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
